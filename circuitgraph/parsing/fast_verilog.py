@@ -95,7 +95,7 @@ def fast_parse_verilog_netlist(netlist, blackboxes):
     g.add_node(tie_1, type="1")
 
     # parse insts
-    regex = r"([a-zA-Z][a-zA-Z\d_]*)\s+([a-zA-Z][a-zA-Z\d_]*)\s*\(([^;]+)\);"
+    regex = r"([A-Za-z_][A-Za-z0-9_$]*)\s+([A-Za-z_][A-Za-z0-9_$]*)\s*\(([^;]+)\);"
 
     all_nets = defaultdict(list)
     all_edges = []
@@ -143,7 +143,7 @@ def fast_parse_verilog_netlist(netlist, blackboxes):
 
             blackboxes_to_add[inst] = bb
 
-    regex = r"assign\s+([a-zA-Z][a-zA-Z\d_]*)\s*=\s*([a-zA-Z\d][a-zA-Z\d_']*)\s*;"
+    regex = r"assign\s+([A-Za-z_][A-Za-z0-9_$]*)\s*=\s*([A-Za-z0-9_][A-Za-z0-9_$']*)\s*;"
     for n0, n1 in re.findall(regex, module):
         all_nets["buf"].append(n0)
         if n1 in ["1'b0", "1'h0", "1'd0"]:

@@ -67,6 +67,26 @@ class TestIO(unittest.TestCase):
         different_output = cg.sat.solve(m, assumptions={"sat": True})
         self.assertFalse(different_output)
 
+    def test_dollar_in_verilog_identifiers(self):
+        netlist = """
+        module top$1(a$0, b$1, y$0, z$0);
+          input a$0, b$1;
+          output y$0, z$0;
+          and _u$0(y$0, a$0, b$1);
+          assign z$0 = 1'b1;
+        endmodule
+        """
+        for fast in (False, True):
+            with self.subTest(fast=fast):
+                circuit = cg.io.verilog_to_circuit(netlist, "top$1", fast=fast)
+                self.assertEqual(circuit.name, "top$1")
+                self.assertSetEqual(circuit.inputs(), {"a$0", "b$1"})
+                self.assertSetEqual(circuit.outputs(), {"y$0", "z$0"})
+                self.assertEqual(circuit.type("y$0"), "and")
+                self.assertSetEqual(circuit.fanin("y$0"), {"a$0", "b$1"})
+                source, = circuit.fanin("z$0")
+                self.assertEqual(circuit.type(source), "1")
+
     def test_fast_verilog(self):
         g = cg.from_file(f"{self.test_path}/../c432.v")
         gf = cg.from_file(f"{self.test_path}/../c432.v", fast=True)

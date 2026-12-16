@@ -114,7 +114,7 @@ not_gate: ( "!" | "~" ) primary
 // 8. General
 ?identifier: IDENTIFIER
 
-IDENTIFIER: CNAME
+IDENTIFIER: /[A-Za-z_][A-Za-z0-9_$]*/
           | ESCAPED_IDENTIFIER
 
 
@@ -124,7 +124,6 @@ COMMENT: "//" /[^\n]*/ NEWLINE
 NEWLINE: "\n"
 MULTILINE_COMMENT: /\/\*(\*(?!\/)|[^*])*\*\//
 
-%import common.CNAME
 %import common.ESCAPED_STRING
 %import common.WS
 

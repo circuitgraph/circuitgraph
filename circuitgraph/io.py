@@ -220,7 +220,7 @@ def verilog_to_circuit(
         return fast_parse_verilog_netlist(netlist, blackboxes)
 
     # parse module
-    regex = rf"(module\s+{name}\s*\(.*?\);(.*?)endmodule)"
+    regex = rf"(module\s+{re.escape(name)}\s*\(.*?\);(.*?)endmodule)"
     m = re.search(regex, netlist, re.DOTALL)
     try:
         module = m.group(1)
